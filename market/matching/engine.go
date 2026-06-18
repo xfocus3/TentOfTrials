@@ -53,9 +53,6 @@ func (e *MatchingEngine) PlaceOrder(order *types.Order) ([]*types.Trade, error) 
 		return nil, err
 	}
 
-	order.Status = types.Filled
-	order.FilledQty = order.Quantity
-	order.RemainingQty = decimal.Zero
 	order.UpdatedAt = time.Now()
 
 	for _, trade := range trades {
@@ -112,9 +109,9 @@ func (e *MatchingEngine) ValidateOrder(order *types.Order) error {
 }
 
 var (
-	ErrSymbolNotFound  = &EngineError{"symbol not found"}
-	ErrInvalidQuantity = &EngineError{"invalid quantity"}
-	ErrInvalidPrice    = &EngineError{"invalid price"}
+	ErrSymbolNotFound   = &EngineError{"symbol not found"}
+	ErrInvalidQuantity  = &EngineError{"invalid quantity"}
+	ErrInvalidPrice     = &EngineError{"invalid price"}
 	ErrShortingDisabled = &EngineError{"shorting disabled"}
 )
 
